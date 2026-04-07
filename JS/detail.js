@@ -187,6 +187,6 @@ function tambahKomentar() {
 }
 
 function pinjamBuku() {
-  alert('Buku "' + bukuAktif.judul + '" berhasil ditambahkan ke peminjaman. Silakan datang ke perpustakaan.');
+  alert('Buku "' + bukuAktif.judul + '" sudah kami pesankan untuk Anda. Silakan ambil di meja petugas perpustakaan.');
   window.location.href = 'index.html';
 }
