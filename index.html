@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Library | Perpustakaan Digital Wikrama</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="bungkusNavbar">
+        <div class="logoWeb">Wikrama Library</div>
+        <ul class="menuNav">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#caribuku">Koleksi</a></li>
+          <li><a href="#tutorial">Panduan</a></li>
+          <li><a href="#layanan">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="bagianHome" id="beranda">
+      <div class="bungkusHome">
+        <h1>Selamat Datang di Perpustakaan</h1>
+        <p>
+          Akses ribuan literasi dan referensi belajar dalam satu genggaman. Cari
+          koleksi favoritmu sekarang.
+        </p>
+
+        <div class="kotakCari">
+          <input
+            type="text"
+            id="inputCari"
+            placeholder="Masukkan judul buku atau nama penulis..."
+          />
+          <button onclick="cariBuku()">Cari Buku</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="tempatHasilCari"></div>
+
+    <section class="bagianInfo">
+      <div class="bungkusInfo">
+        <div class="kotakInfo">
+          <h3>Koleksi Terbaru</h3>
+          <p>
+            Update buku fiksi, non-fiksi, dan modul pembelajaran setiap
+            bulannya.
+          </p>
+        </div>
+        <div class="kotakInfo">
+          <h3>Area Baca Nyaman</h3>
+          <p>
+            Fasilitas ruang baca yang tenang dengan akses Wi-Fi gratis untuk
+            pengunjung.
+          </p>
+        </div>
+        <div class="kotakInfo">
+          <h3>Digital Library</h3>
+          <p>
+            Pinjam dan baca e-book secara praktis melalui portal resmi sekolah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagianKoleksi" id="caribuku">
+      <div class="bungkusKoleksi">
+        <h2 class="judulSection">Rekomendasi Buku Terpopuler</h2>
+        <div class="daftarBuku">
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/01/img212.jpg"
+              alt="Laskar Pelangi"
+              width="160"
+              height="230"
+            />
+            <p><b>Laskar Pelangi</b><br /><small>Andrea Hirata</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1565658920i/1398034.jpg"
+              alt="Bumi Manusia"
+              width="160"
+              height="230"
+            />
+            <p><b>Bumi Manusia</b><br /><small>Pramoedya Ananta Toer</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+                src="images/dilan1990.avif"
+                alt="Dilan 1990"
+                width="160"
+                height="230"
+            />
+            <p><b>Dilan 1990</b><br /><small>Pidi Baiq</small></p>
+            <span class="merah">Tidak Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/01/Laut-Bercerita4-1.jpg"
+              alt="Laut Bercerita"
+              width="160"
+              height="230"
+            />
+            <p><b>Laut Bercerita</b><br /><small>Leila S. Chudori</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/06/Hujan.jpg"
+              alt="Pulang"
+              width="160"
+              height="230"
+            />
+            <p><b>Hujan</b><br /><small>Tere Liye</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://cdn.gramedia.com/uploads/items/9786020652191_entrok_cu_cov.jpg"
+              alt="Entrok"
+              width="160"
+              height="230"
+            />
+            <p><b>Entrok</b><br /><small>Okky Madasari</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Sumur"
+              width="160"
+              height="230"
+            />
+            <p><b>Sumur</b><br /><small>Eka Kurniawan</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/01/img067.jpg"
+              alt="Van der Wijck"
+              width="160"
+              height="230"
+            />
+            <p><b>Kapal Van Der Wijck</b><br /><small>Buya Hamka</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/06/Layangan-Putus--1-.jpg"
+              alt="Layangan Putus"
+              width="160"
+              height="230"
+            />
+            <p><b>Layangan Putus</b><br /><small>Mommy ASF</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/06/Home-Sweet-Loan.jpg"
+              alt="Home Sweet Loan"
+              width="160"
+              height="230"
+            />
+            <p><b>Home Sweet Loan</b><br /><small>Almira Bastari</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/06/Heartbreak-Motel.jpg"
+              alt="Heartbreak Motel"
+              width="160"
+              height="230"
+            />
+            <p><b>Heartbreak Motel</b><br /><small>Ika Natassa</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/9786020648453_Perempuan-yang-Menangis-Kepada-Bulan-Hitam-1.jpg"
+              alt="Perempuan yang Menangis"
+              width="160"
+              height="230"
+            />
+            <p>
+              <b>Perempuan yang Menangis Kepada Bulan Hitam</b><br /><small
+                >Dian Purnomo</small
+              >
+            </p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/9786020642703_Cover_Kekasih_Musim_Gugur-1.jpg"
+              alt="Kekasih Musim Gugur"
+              width="160"
+              height="230"
+            />
+            <p>
+              <b>Kekasih Musim Gugur</b><br /><small>Laksmi Pamunjtak</small>
+            </p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/1--29-.jpg"
+              alt="Cantik Itu Luka"
+              width="160"
+              height="230"
+            />
+            <p><b>Cantik Itu Luka</b><br /><small>Eka Kurniawan</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/9786022917724.jpeg"
+              alt="Rapijali"
+              width="160"
+              height="230"
+            />
+            <p><b>Rapijali Mencari</b><br /><small>Dee Lestari</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/sdas.jpg"
+              alt="Rapijali"
+              width="160"
+              height="230"
+            />
+            <p><b>Rapijali 2 Menjadi</b><br /><small>Dee Lestari</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/Cover_Depan_Rapijali_3-1.jpeg"
+              alt="Rapijali"
+              width="160"
+              height="230"
+            />
+            <p><b>Rapijali 3 Kembali</b><br /><small>Dee Lestari</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/03/9786230021831_cover_wingit_FINALE_FRONT.jpg"
+              alt="Wingit"
+              width="160"
+              height="230"
+            />
+            <p><b>Wingit</b><br /><small>Sara Wijayanto</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/07/Si_Putih_cov-min.jpg"
+              alt="Si Putih"
+              width="160"
+              height="230"
+            />
+            <p><b>Si Putih</b><br /><small>Tere Liye</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2021/12/dikta_dan_hukum.jpg"
+              alt="Dikta dan Hukum"
+              width="160"
+              height="230"
+            />
+            <p><b>Dikta dan Hukum</b><br /><small>Dhia'an Farah</small></p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/06/Kita-Pergi-Hari-Ini.jpg"
+              alt="Kita Pergi Hari Ini"
+              width="160"
+              height="230"
+            />
+            <p>
+              <b>Kita Pergi Hari Ini</b><br /><small>
+                Ziggy Zezsyazeoviennazabrizkie</small
+              >
+            </p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/06/Cerita-cerita-Bahagia-Hampir-Seluruhnya.jpg"
+              alt="Cerita Bahagia"
+              width="160"
+              height="230"
+            />
+            <p>
+              <b>Cerita-cerita Bahagia Hampir Seluruhnya</b><br /><small>
+                Norman Erikson Pasaribu</small
+              >
+            </p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2022/01/9789792201963_Ronggeng-Dukuh-Paruk.jpg"
+              alt="Ronggeng Dukuh Paruk"
+              width="160"
+              height="230"
+            />
+            <p>
+              <b>Ronggeng Dukuh Paruk</b><br /><small>
+                Ahmad Tohari</small
+              >
+            </p>
+            <span class="hijau">Tersedia</span>
+          </div>
+
+          <div class="itemBuku">
+            <img
+              src="https://www.gramedia.com/blog/content/images/2025/02/Jakarta-Sebelum-Pagi.png"
+              alt="Jakarta Sebelum Pagi"
+              width="160"
+              height="230"
+            />
+            <p>
+              <b>Jakarta Sebelum Pagi</b><br /><small>
+                Ziggy Zezsyazeoviennazabrizkie</small
+              >
+            </p>
+            <span class="hijau">Tersedia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="tempatHasilCari"></div>
+
+    <div class="panduanPinjam" id="tutorial">
+      <div class="bungkusKontenKolom">
+        <h2 class="judulSekunder">Prosedur Peminjaman Buku</h2>
+        <div class="alurPinjam">
+          <ol>
+            <li>
+              <div class="step">
+                <h4>Registrasi</h4>
+                <p>Isi data kunjungan pada form di bawah sebelum masuk.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step">
+                <h4>Pilih Buku</h4>
+                <p>Cari buku di rak sesuai kategori yang diinginkan.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step">
+                <h4>Validasi</h4>
+                <p>Bawa buku ke meja petugas untuk pendataan kartu anggota.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step">
+                <h4>Selesai</h4>
+                <p>Buku siap dibawa pulang dengan batas waktu peminjaman.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <section class="bagianLokasi" id="layanan">
+      <div class="bungkusKonten">
+        <div class="petaGmaps">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.0158434608685!2d106.84126787475438!3d-6.644864193349787!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c8b16ee07ef5%3A0x14ab253dd05391ed!2sSMK%20Wikrama%20Bogor!5e0!3m2!1sid!2sid!4v1712130000000!5m2!1sid!2sid"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+        <div class="formSaran">
+          <h3>Kotak Kritik & Saran</h3>
+          <input type="text" id="namaSaran" placeholder="Nama Anda" />
+          <textarea
+            id="pesan"
+            placeholder="Sampaikan saran Anda untuk perpustakaan kami..."
+          ></textarea>
+          <button type="button" class="tombolKirim">Kirim Sekarang</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="tempatOutput"></div>
+
+    <section class="bagianPengunjung">
+      <h2>Input Data Pengunjung</h2>
+      <div class="barisInput">
+        <div class="grupInput">
+          <input type="text" id="nama" required /><span class="garis"></span
+          ><label>Nama Lengkap</label>
+        </div>
+        <div class="grupInput">
+          <input type="text" id="umur" required /><span class="garis"></span
+          ><label>Umur</label>
+        </div>
+        <div class="grupInput">
+          <input type="text" id="alamat" required /><span class="garis"></span
+          ><label>Kota / Alamat</label>
+        </div>
+        <div class="grupInput">
+          <input type="text" id="status" required /><span class="garis"></span
+          ><label>Status</label>
+        </div>
+        <div class="grupInput">
+          <select id="tujuan">
+            <option value="Berkunjung">Hanya Berkunjung</option>
+            <option value="Belajar">Hanya Belajar</option>
+            <option value="Meminjam Buku">Peminjaman Buku</option>
+            <option value="Membaca">Membaca di Tempat</option>
+          </select>
+        </div>
+      </div>
+      <div class="grupTombol">
+        <button type="button" class="btnBersih" onclick="bersihkanSemua()">Bersih</button>
+        <button onclick="inputData()" class="btnSimpan">Simpan Data</button>
+      </div>
+    </section>
+
+    <h3 style="text-align: center; margin-top: 40px; color: #2c3e50">
+      Daftar Pengunjung Hari Ini
+    </h3>
+    <div id="tempatHasilData" class="containerHasil"></div>
+
+    <footer class="footerBiasa">
+      <div class="isiFooter">
+        <div class="bagianFooter">
+          <h4>Tentang Wikrama Library</h4>
+          <p>
+            Menyediakan akses literasi berkualitas bagi seluruh siswa dan
+            masyarakat.
+          </p>
+          <p>Jl. Raya Wangun, Kel. Sindangsari, Bogor.</p>
+        </div>
+        <div class="bagianFooter linkFooter">
+          <h4>Navigasi Cepat</h4>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#caribuku">Koleksi Buku</a></li>
+            <li><a href="#tutorial">Panduan Pinjam</a></li>
+          </ul>
+        </div>
+        <div class="bagianFooter kontakFooter">
+          <h4>Hubungi Kami</h4>
+          <p>Email: perpus@wikrama.sch.id</p>
+          <p>Telp: +62 251 824 2411</p>
+        </div>
+      </div>
+      <div class="hakCipta">
+        © 2026 smkwikrama.sch.id - Tugas Project Perpustakaan Digital
+      </div>
+    </footer>
+
+    <script src="JS/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,705 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Poppins', Roboto, system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f0f4f8;
+  min-height: 100vh;
+  color: #1a2c3e;
+}
+
+.navbar {
+  background: #1b66ac;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  border-bottom: 3px solid #ffffff;
+}
+
+.bungkusNavbar {
+  width: 90%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.logoWeb {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  border-left: 4px solid #ffffff;
+  padding-left: 12px;
+}
+
+.menuNav {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.menuNav li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+  padding: 6px 0;
+}
+
+.menuNav li a:hover {
+  color:#1893ff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.bagianHome {
+  background:#b8fefe;
+  background: #182652;
+  color: white;
+  padding: 90px 20px;
+  text-align: center;
+  border-bottom: 4px solid #fffdfb;
+}
+
+.bagianHome h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.bagianHome p {
+  font-size: 17px;
+  margin-bottom: 35px;
+  opacity: 0.9;
+}
+
+.kotakCari {
+  display: flex;
+  justify-content: center;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.kotakCari input {
+  padding: 14px 22px;
+  width: 100%;
+  border: none;
+  border-radius: 40px 0 0 40px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+}
+
+.kotakCari button {
+  padding: 14px 28px;
+  border: none;
+  background-color: #374397;
+  border-radius: 0 40px 40px 0;
+  cursor: pointer;
+  font-weight: 700;
+  color: #e8e8e8;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+.kotakCari button:hover {
+  background-color: #1a4975;
+}
+
+#tempatHasilCari {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.bagianInfo {
+  display: flex;
+  justify-content: center;
+  margin-top: -30px;
+  padding-bottom: 50px;
+}
+
+.bungkusInfo {
+  display: flex;
+  gap: 25px;
+  max-width: 1100px;
+  width: 90%;
+  flex-wrap: wrap;
+}
+
+.kotakInfo {
+  background: white;
+  padding: 28px 22px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.1);
+  flex: 1;
+  min-width: 250px;
+  transition: 0.2s;
+  border: 1px solid #254ba1;
+}
+
+.kotakInfo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+  background: #fffdf8;
+}
+
+.bagianKoleksi {
+  padding: 50px 0;
+  background: rgba(235, 245, 255, 0.5);
+}
+
+.bungkusKoleksi {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.judulSection {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1a3f54;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.daftarBuku {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.itemBuku {
+  flex: 0 1 190px;
+  background: white;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: 0.2s;
+  border: 1px solid #dde6ef;
+}
+
+.itemBuku:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+  border-color: #1a2681;
+}
+
+.itemBuku img {
+  border-radius: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  height: auto;
+}
+
+.hijau {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.merah {
+  background: #ffe4e0;
+  color: #b91c1c;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.panduanPinjam {
+  background: #e2f0fa;
+  padding: 55px 0;
+}
+
+.bungkusKontenKolom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.judulSekunder {
+  text-align: center;
+  margin-bottom: 38px;
+  color: #1a3f54;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.alurPinjam ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+.alurPinjam li {
+  list-style: none;
+  flex: 1 1 200px;
+}
+
+.step {
+  background: white;
+  padding: 25px 18px;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  height: 100%;
+  transition: 0.2s;
+  border-bottom: 3px solid #162596;
+}
+
+.step:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.1);
+  background: #fffef8;
+}
+
+.step h4 {
+  margin-bottom: 10px;
+  color: #1a3f54;
+  font-size: 18px;
+}
+
+.bagianLokasi {
+  padding: 55px 0;
+  background: #ecf5fb;
+}
+
+.bungkusKonten {
+  display: flex;
+  gap: 35px;
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.petaGmaps {
+  flex: 1;
+  min-width: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  border: 2px solid #2025b8;
+}
+
+.petaGmaps iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.formSaran {
+  background: #1a3f54;
+  padding: 35px 30px;
+  border-radius: 24px;
+  color: white;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+.formSaran h3 {
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.formSaran input,
+.formSaran textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background:#638697;
+  color: white;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.formSaran input:focus,
+.formSaran textarea:focus {
+  border-color: #f9f8f5;
+  outline: none;
+  background: rgba(255,255,255,0.18);
+}
+
+.formSaran input::placeholder,
+.formSaran textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.tombolKirim {
+  width: 100%;
+  padding: 13px;
+  background: #ffffff;
+  border: none;
+  border-radius: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  color: #1a2c3e;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.tombolKirim:hover {
+  background: #309cef;
+}
+
+#tempatOutput {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.bagianPengunjung {
+  max-width: 880px;
+  margin: 45px auto;
+  padding: 32px 28px;
+  background: white;
+  border-radius: 28px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+  text-align: center;
+  border: 1px solid #d4e0ea;
+}
+
+.bagianPengunjung h2 {
+  color: #1a3f54;
+  margin-bottom: 22px;
+  font-weight: 800;
+}
+
+.barisInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.grupInput {
+  position: relative;
+}
+
+.grupInput input,
+.grupInput select {
+  font-size: 15px;
+  padding: 10px 8px 6px 8px;
+  width: 180px;
+  border: none;
+  border-bottom: 2px solid #b8cfec;
+  background: transparent;
+  outline: none;
+  transition: 0.2s;
+}
+
+.grupInput select {
+  border-bottom: 2px solid #b8cfec;
+  background: white;
+  padding: 9px;
+}
+
+.grupInput label {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  color: #6f8fae;
+  transition: 0.2s ease;
+  pointer-events: none;
+  font-size: 14px;
+}
+
+.grupInput input:focus ~ label,
+.grupInput input:valid ~ label {
+  top: -12px;
+  font-size: 11px;
+  color: #1a3f54;
+  font-weight: 700;
+}
+
+.garis {
+  position: relative;
+  display: block;
+  width: 180px;
+}
+
+.garis:before {
+  content: '';
+  height: 2px;
+  width: 0;
+  bottom: 0;
+  position: absolute;
+  background: #0031d3;
+  transition: 0.2s;
+  left: 50%;
+}
+
+.grupInput input:focus ~ .garis:before {
+  width: 100%;
+  left: 0;
+}
+
+.grupTombol {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+.btnSimpan {
+  background: #1a3f54;
+  color: white;
+  border: none;
+  padding: 11px 30px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.btnSimpan:hover {
+  background: #2c5a74;
+}
+
+.btnBersih {
+  background: #f04203;
+  color: white;
+  border: none;
+  padding: 11px 30px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.btnBersih:hover {
+  background: #c15e3a;
+}
+
+.containerHasil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+  padding: 35px 20px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.cardPengunjung {
+  background: white;
+  width: 290px;
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+  border-top: 4px solid #1041d3;
+  overflow: hidden;
+  transition: 0.2s;
+}
+
+.cardPengunjung:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+}
+
+.bagianAtasCard {
+  background: #f2f6fa;
+  padding: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid #e2ecf5;
+  color: #1a3f54;
+}
+
+.bagianTengahCard {
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bagianAksiCard {
+  padding: 12px;
+  display: flex;
+  gap: 8px;
+  background: #fefcf8;
+}
+
+.bagianAksiCard button {
+  flex: 1;
+  border: none;
+  padding: 7px;
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.bagianAksiCard button:hover {
+  opacity: 0.85;
+}
+
+.btnUbah {
+  background: #2b7a62;
+}
+
+.btnHapus {
+  background: #dd6b4a;
+}
+
+.btnKembalikan {
+  background: #e8a735;
+  color: #1a2c3e;
+}
+
+.footerBiasa {
+  background: #0d2b3e;
+  color: rgba(255,255,255,0.75);
+  padding: 45px 0 18px;
+  margin-top: 55px;
+  border-top: 3px solid #274389;
+}
+
+.isiFooter {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 90%;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.bagianFooter h4 {
+  color: #f3f3f3;
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.bagianFooter p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.linkFooter ul {
+  list-style: none;
+}
+
+.linkFooter ul li {
+  margin-bottom: 8px;
+}
+
+.linkFooter ul li a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.linkFooter ul li a:hover {
+  color: #52a0f8;
+  padding-left: 5px;
+}
+
+.kontakFooter p {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.hakCipta {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 22px;
+  margin-top: 30px;
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .bungkusNavbar {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .menuNav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  
+  .bagianHome h1 {
+    font-size: 28px;
+  }
+  
+  .kotakCari {
+    flex-direction: column;
+  }
+  
+  .kotakCari input {
+    border-radius: 40px;
+    margin-bottom: 10px;
+  }
+  
+  .kotakCari button {
+    border-radius: 40px;
+  }
+  
+  .bungkusInfo {
+    justify-content: center;
+  }
+  
+  .bungkusKonten {
+    flex-direction: column;
+  }
+  
+  .isiFooter {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .barisInput {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .grupInput input,
+  .grupInput select {
+    width: 100%;
+  }
+  
+  .garis {
+    width: 100%;
+  }
+}

@@ -1,0 +1,332 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: #e8f0f8;
+  padding: 25px 20px;
+}
+
+.kotakDetail {
+  max-width: 850px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.bagianAtasDetail {
+  background: #2c7da0;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.bagianAtasDetail h1 {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.tombolKembali {
+  background: white;
+  color: #2c7da0;
+  text-decoration: none;
+  padding: 7px 18px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.tombolKembali:hover {
+  background: #e6f0f5;
+}
+
+.bagianIsiDetail {
+  padding: 25px;
+}
+
+.barisAtas {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.barisAtas img {
+  width: 150px;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.infoBuku {
+  flex: 1;
+}
+
+.infoBuku h2 {
+  color: #1a4d6b;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.penulisBuku {
+  color: #2c7da0;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.detailMetadata {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.detailMetadata span {
+  background: #f0f4f8;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #1a4d6b;
+}
+
+.statusTersedia {
+  display: inline-block;
+  background: #d4edda;
+  color: #155724;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.statusDipinjam {
+  display: inline-block;
+  background: #f8d7da;
+  color: #721c24;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.bagianSinopsis {
+  background: #f9fbfd;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border-left: 4px solid #2c7da0;
+}
+
+.bagianSinopsis h3 {
+  color: #1a4d6b;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.bagianSinopsis p {
+  line-height: 1.6;
+  color: #333;
+  font-size: 14px;
+}
+
+.bagianRating {
+  background: #fffaf0;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border: 1px solid #f0e0c0;
+}
+
+.bagianRating h3 {
+  color: #1a4d6b;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.bintang {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.bintang span {
+  font-size: 26px;
+  cursor: pointer;
+  color: #ccc;
+}
+
+.bintang span:hover {
+  color: #f4b642;
+}
+
+.bintang span.aktif {
+  color: #f4b642;
+}
+
+.teksRating {
+  margin-top: 6px;
+  color: #777;
+  font-size: 13px;
+}
+
+.bagianKomentar {
+  margin-bottom: 25px;
+}
+
+.bagianKomentar h3 {
+  color: #1a4d6b;
+  margin-bottom: 15px;
+  font-size: 17px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #2c7da0;
+  display: inline-block;
+}
+
+.daftarKomentar {
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 15px 0;
+}
+
+.satuKomentar {
+  background: #f9fbfd;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #e0e8f0;
+}
+
+.satuKomentar strong {
+  color: #1a4d6b;
+  font-size: 14px;
+}
+
+.satuKomentar small {
+  color: #888;
+  font-size: 10px;
+}
+
+.satuKomentar p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #444;
+  line-height: 1.5;
+}
+
+.formKomentar input,
+.formKomentar textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 13px;
+  background: white;
+}
+
+.formKomentar input:focus,
+.formKomentar textarea:focus {
+  outline: none;
+  border-color: #2c7da0;
+}
+
+.tombolKirimKomen {
+  background: #2c7da0;
+  color: white;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.tombolKirimKomen:hover {
+  background: #236b8a;
+}
+
+.tombolAksi {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+
+.tombolPinjam {
+  flex: 1;
+  background: #2c7da0;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tombolPinjam:hover {
+  background: #236b8a;
+}
+
+.tombolPinjam:disabled {
+  background: #a0c4d6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .bagianIsiDetail {
+    padding: 18px;
+  }
+
+  .barisAtas {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .infoBuku h2 {
+    font-size: 22px;
+  }
+
+  .detailMetadata {
+    justify-content: center;
+  }
+
+  .bintang span {
+    font-size: 24px;
+  }
+
+  .tombolAksi {
+    flex-direction: column;
+  }
+
+  .bagianAtasDetail {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .bagianAtasDetail h1 {
+    font-size: 18px;
+  }
+}
